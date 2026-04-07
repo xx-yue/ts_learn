@@ -13,3 +13,8 @@ let a:Assss = {
     name:'张三',
     age:18
 }
+
+// 二维数组
+let arr:number[][] = [[1,2],[3,4]]
+
+let arr1:any[] =[1,[],{},()=>{}]

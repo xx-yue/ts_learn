@@ -1,0 +1,35 @@
+stages:
+  - install
+  - build
+  - test
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - node_modules/
+
+before_script:
+  - npm install
+
+install_dependencies:
+  stage: install
+  script:
+    - npm ci # 使用 npm ci 确保干净安装
+  artifacts:
+    paths:
+      - node_modules/
+    expire_in: 1h # 可选：设置缓存过期时间
+
+build:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 week
+
+test:
+  stage: test
+  script:
+    - npm test

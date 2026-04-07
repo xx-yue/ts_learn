@@ -8,13 +8,11 @@ cache:
   paths:
     - node_modules/
 
-before_script:
-  - npm install
-
 install_dependencies:
   stage: install
+  image: node:20
   script:
-    - npm ci # 使用 npm ci 确保干净安装
+    - npm ci
   artifacts:
     paths:
       - node_modules/
@@ -22,6 +20,7 @@ install_dependencies:
 
 build:
   stage: build
+  image: node:20
   script:
     - npm run build
   artifacts:
@@ -31,5 +30,6 @@ build:
 
 test:
   stage: test
+  image: node:20
   script:
     - npm test

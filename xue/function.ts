@@ -54,3 +54,16 @@ console.log(add(1, 2))
 
 
 console.log(add('1', '2'))
+
+// 联合类型
+interface Pople{
+    name:string
+    age:number
+}
+interface Man{
+    sex:string
+}
+
+const  xiaoman = (man:Pople & Man):void =>{
+    console.log(man)
+}

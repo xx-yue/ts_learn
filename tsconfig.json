@@ -5,6 +5,8 @@
     "tsBuildInfoFile": "./buildFile", // 增量编译文件的存储位置
     "diagnostics": true, // 打印诊断信息 
     "target": "ES5", // 目标语言的版本 可6可5
+    "experimentalDecorators": true, // 启用实验性的装饰器特性，装饰器是一个特殊的声明，可以附加到类声明、方法、访问符、属性或参数上，可以修改类的行为
+    "emitDecoratorMetadata": true, // 启用装饰器元数据的生成，配合reflect-metadata库使用，可以在运行时获取类型信息
     "module": "CommonJS", // 生成代码的模板标准 UMD AMD CommonJS System ES6 ES2015 ES2020 ESNext None
     // "outFile": "./app.js", // 将多个相互依赖的文件生成一个文件，可以用在AMD模块中，即开启时应设置"module": "AMD",
     "lib": ["DOM", "ES2015", "ScriptHost", "ES2019.Array"], // TS需要引用的库，即声明文件，es5 默认引用dom、es5、scripthost,如需要使用es的高级版本特性，通常都需要配置，如es8的数组新特性需要引入"ES2019.Array",

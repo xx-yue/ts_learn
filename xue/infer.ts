@@ -11,3 +11,4 @@ type GetPromiseType<T> = T extends Promise<infer R> ? R : any;
 let obj333 = { name: 'zs', age: 18 };
 type Bar<T> = T extends { name: infer N, age: infer N } ? N : T;
 type T = Bar<typeof obj333>;
+
